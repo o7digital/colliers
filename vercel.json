@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/api/products",
+      "destination": "https://oliviers57.sg-host.com/wp-json/wc/store/v1/products?per_page=100&orderby=date&order=asc"
+    },
+    {
       "source": "/colliers/:path*",
       "destination": "/:path*"
     }
