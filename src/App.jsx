@@ -177,7 +177,6 @@ export default function App() {
   }, [active, products, query]);
 
   const bestSellers = products.slice(0, 4);
-  const featured = products.at(-1);
 
   return (
     <main className="min-h-screen bg-[#100c0a] text-[#f4e8d8] antialiased" style={{ fontFamily: "Inter, ui-sans-serif, system-ui, sans-serif" }}>
@@ -235,28 +234,6 @@ export default function App() {
           </div>
         </div>
       </section>
-
-      {featured && <section className="mx-auto grid max-w-[1500px] border-b border-[#34271f] lg:grid-cols-2">
-        <div className="relative min-h-[520px] overflow-hidden bg-[#221812]">
-          <EditorialImage src={featured.image} alt={featured.imageAlt} className="h-full bg-[#e8e0d5]" overlay={false} fit="contain" />
-          <div className="absolute bottom-14 left-10 max-w-md text-[#f5eadc] lg:left-16">
-            <p className="font-serif text-4xl leading-tight tracking-[-.03em]">“Beauty is in the details. Elegance is in the knots.”</p>
-            <div className="mt-8 flex items-center gap-4"><span className="font-serif text-2xl tracking-[.22em]">NODÉ</span><span className="h-px w-24 bg-[#d8b174]" /></div>
-          </div>
-        </div>
-        <div className="grid min-h-[520px] items-center gap-10 bg-[#130f0d] p-8 md:grid-cols-[.85fr_1fr] lg:p-16">
-          <div>
-            <p className="text-[11px] uppercase tracking-[.38em] text-[#b8935c]">Featured piece</p>
-            <h2 className="mt-5 font-serif text-5xl leading-tight tracking-[-.045em] text-[#f5eadc]">{featured.name}</h2>
-            <p className="mt-6 text-[15px] leading-8 text-[#aa9a8c]">{featured.desc}</p>
-            <p className="mt-7 text-lg tracking-[.12em] text-[#e2c08a]">{featured.price}</p>
-            <a href={featured.permalink} className="mt-8 inline-flex border border-[#8a6945] px-7 py-3 text-[11px] uppercase tracking-[.28em] text-[#f1dfc9] transition hover:bg-[#d8b174] hover:text-[#140f0c]">Shop now</a>
-          </div>
-          <div className="aspect-square overflow-hidden border border-[#3a2b22] bg-[#211812] p-3">
-            <EditorialImage src={featured.image} alt={featured.imageAlt} overlay={false} fit="contain" />
-          </div>
-        </div>
-      </section>}
 
       <section id="catalogue" className="mx-auto max-w-[1320px] scroll-mt-24 px-6 py-24 lg:px-12">
         <div className="mb-11 flex flex-col gap-7 md:flex-row md:items-end md:justify-between">
