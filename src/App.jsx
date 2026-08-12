@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import PrivacyNotice from "./PrivacyNotice";
 import AboutPage from "./AboutPage";
 import ContactPage from "./ContactPage";
+import OliviaChat from "./OliviaChat";
 import { categoriesByLocale, fallbackProducts, localePath, parseLocalePath, productTranslations } from "./i18n";
 
 const STORE_API_URL = import.meta.env.VITE_WP_STORE_API_URL
@@ -476,6 +477,7 @@ export default function App() {
       <SiteHeader locale={locale} path={path} />
       {pages[path] || <Storefront locale={locale} />}
       <SiteFooter locale={locale} />
+      <OliviaChat locale={locale} />
     </main>
   );
 }
