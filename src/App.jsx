@@ -222,7 +222,7 @@ function SiteFooter({ locale }) {
       </div>
       <div className="mx-auto mt-12 flex max-w-[1320px] flex-col justify-between gap-3 border-t border-[#2b211b] pt-6 text-[11px] text-[#7f6d5e] md:flex-row">
         <span>{t.rights}</span>
-        <span className="flex flex-wrap gap-x-3"><a href={localePath(locale, "/privacy")} className="transition hover:text-[#d8b174]">{t.privacy}</a><span aria-hidden="true">·</span><a className="transition hover:text-[#d8b174]">{t.terms}</a></span>
+        <span className="flex flex-wrap items-center gap-x-3"><a href={localePath(locale, "/privacy")} className="transition hover:text-[#d8b174]">{t.privacy}</a><span aria-hidden="true">·</span><a className="transition hover:text-[#d8b174]">{t.terms}</a><span aria-hidden="true">·</span><button type="button" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="inline-flex items-center gap-2 uppercase tracking-[.2em] text-[#b8935c] transition hover:text-[#e6c693]">{locale === "es" ? "Volver arriba" : "Back to top"} <span aria-hidden="true">↑</span></button></span>
       </div>
     </footer>
   );
