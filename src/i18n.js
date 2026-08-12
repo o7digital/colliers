@@ -62,6 +62,44 @@ export const categoriesByLocale = {
   es: { Colliers: "Collares", Bracelets: "Pulseras", Parures: "Conjuntos", Collection: "Colección" },
 };
 
+const productCatalog = [
+  [15, "Colliers", "0A4175DD-4052-4A69-9A35-96FEDA1B4C1C.webp", "collier-long-perles-ivoire", "Collier long perles ivoire"],
+  [17, "Colliers", "9B40317E-A21A-43FF-ABB3-48E8A9412B80.webp", "collier-triple-rang-perles-ivoire", "Collier triple rang perles ivoire"],
+  [19, "Colliers", "IMG_2536.webp", "collier-pendentif-grappe-nacree", "Collier pendentif grappe nacrée"],
+  [21, "Parures", "IMG_2537.webp", "parure-tressee-argentee", "Parure tressée argentée"],
+  [23, "Bracelets", "IMG_2538.webp", "bracelet-multirang-beige-et-bronze", "Bracelet multirang beige et bronze"],
+  [25, "Bracelets", "IMG_2539.webp", "bracelet-multirang-perle", "Bracelet multirang perlé"],
+  [27, "Colliers", "IMG_2540.webp", "collier-ras-du-cou-perles-baroques", "Collier ras-du-cou perles baroques"],
+  [29, "Colliers", "IMG_2541.webp", "collier-ras-du-cou-perles-sombres", "Collier ras-du-cou perles sombres"],
+  [31, "Colliers", "IMG_2542.webp", "collier-ras-du-cou-grappes-ivoire", "Collier ras-du-cou grappes ivoire"],
+  [33, "Bracelets", "IMG_2543.webp", "bracelet-cordon-perles-bronze", "Bracelet cordon perles bronze"],
+  [35, "Colliers", "IMG_2549.webp", "collier-long-double-rang-nacre", "Collier long double rang nacré"],
+  [37, "Colliers", "IMG_2551.webp", "collier-long-perle-naturel", "Collier long perlé naturel"],
+  [39, "Colliers", "IMG_2553.webp", "collier-baroque-ivoire", "Collier baroque ivoire"],
+  [41, "Colliers", "IMG_2555.webp", "collier-court-perles-organiques", "Collier court perles organiques"],
+  [43, "Colliers", "IMG_2588.webp", "collier-long-pendentif-perle", "Collier long pendentif perlé"],
+  [45, "Parures", "IMG_2653.webp", "parure-fine-doree-et-nacree", "Parure fine dorée et nacrée"],
+  [47, "Colliers", "IMG_2654 (1).webp", "collier-fin-perles-nacrees", "Collier fin perles nacrées"],
+  [49, "Colliers", "IMG_2654.webp", "collier-fin-perles-nacrees-modele-2", "Collier fin perles nacrées — modèle 2"],
+  [51, "Colliers", "IMG_2655.webp", "collier-modulable-double-longueur", "Collier modulable double longueur"],
+  [53, "Bracelets", "IMG_2656.webp", "bracelet-maille-doree-trois-perles", "Bracelet maille dorée trois perles"],
+  [55, "Colliers", "IMG_2804.webp", "collier-tresse-perles-argentees", "Collier tressé perles argentées"],
+  [57, "Colliers", "IMG_2806.webp", "collier-cravate-dore", "Collier cravate doré"],
+  [59, "Colliers", "IMG_2807.webp", "collier-cravate-perles-baroques", "Collier cravate perles baroques"],
+  [61, "Colliers", "IMG_2809.webp", "collier-sautoir-pendentifs-nacres", "Collier sautoir pendentifs nacrés"],
+  [63, "Colliers", "IMG_2810.webp", "collier-multirang-perles-argentees", "Collier multirang perles argentées"],
+  [65, "Colliers", "image0 (1).webp", "collier-corail-orange", "Collier corail orange"],
+];
+
+export const fallbackProducts = productCatalog.map(([id, category, image, slug, name]) => ({
+  id,
+  name,
+  categories: [{ name: category }],
+  images: [{ src: `/items/${encodeURIComponent(image)}`, alt: name }],
+  prices: { price: "0", currency_code: "USD", currency_minor_unit: 2 },
+  permalink: `https://oliviers57.sg-host.com/product/${slug}/`,
+}));
+
 export function localePath(locale, path = "/") {
   if (locale === "es") return path === "/" ? "/es" : `/es${path}`;
   return path;

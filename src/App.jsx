@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import PrivacyNotice from "./PrivacyNotice";
 import AboutPage from "./AboutPage";
 import ContactPage from "./ContactPage";
-import { categoriesByLocale, localePath, parseLocalePath, productTranslations } from "./i18n";
+import { categoriesByLocale, fallbackProducts, localePath, parseLocalePath, productTranslations } from "./i18n";
 
 const STORE_API_URL = import.meta.env.VITE_WP_STORE_API_URL
   || "/api/products";
@@ -317,7 +317,7 @@ function CatalogSection({ filters, active, setActive, query, setQuery, error, lo
 
 function Storefront({ mode = "home", locale }) {
   const t = siteText[locale];
-  const [products, setProducts] = useState([]);
+  const [products, setProducts] = useState(() => fallbackProducts.map((product, index) => normalizeProduct(product, index, locale)));
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [active, setActive] = useState(locale === "es" ? "Todo" : "All");
@@ -331,9 +331,13 @@ function Storefront({ mode = "home", locale }) {
         const response = await fetch(STORE_API_URL, { signal: controller.signal });
         if (!response.ok) throw new Error(locale === "es" ? `WooCommerce respondió con el estado ${response.status}` : `WooCommerce returned status ${response.status}`);
         const data = await response.json();
+        if (!Array.isArray(data)) throw new Error("Invalid product catalog response");
         setProducts(data.map((product, index) => normalizeProduct(product, index, locale)));
       } catch (requestError) {
-        if (requestError.name !== "AbortError") setError(requestError.message);
+        if (requestError.name !== "AbortError") {
+          setProducts(fallbackProducts.map((product, index) => normalizeProduct(product, index, locale)));
+          setError("");
+        }
       } finally {
         setLoading(false);
       }
