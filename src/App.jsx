@@ -73,7 +73,7 @@ function DarkEditorialHero() {
   return (
     <section className="relative min-h-[calc(100vh-82px)] overflow-hidden border-b border-[#3a2d24] bg-[#120e0c]">
       <div className="absolute inset-0">
-        <EditorialImage src="/catalog-pages/page-00.jpg" alt="NODÉ editorial hero" className="scale-[1.03]" />
+        <EditorialImage src="/WhatsApp%20Image%202026-08-11%20at%2009.16.04.jpeg" alt="Collier et bracelet NODÉ sur lin" className="scale-[1.03]" />
       </div>
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_40%,rgba(217,184,132,.16),transparent_30%),linear-gradient(90deg,rgba(12,9,7,.96),rgba(18,13,10,.78)_45%,rgba(18,13,10,.38)_74%,rgba(12,9,7,.94))]" />
       <div className="relative z-10 mx-auto grid min-h-[calc(100vh-82px)] max-w-[1500px] items-center px-6 py-20 lg:grid-cols-[.9fr_1.1fr] lg:px-12">
@@ -111,7 +111,7 @@ function ProductCard({ product, index }) {
   return (
     <motion.article initial={{ opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.5, delay: Math.min(index * 0.03, 0.18) }} className="group relative border border-[#3a2b22] bg-[#17110e] p-3 transition duration-500 hover:-translate-y-1 hover:border-[#8a6945] hover:bg-[#1e1713]">
       <div className="aspect-[4/3] overflow-hidden bg-[#211812]">
-        <EditorialImage src={product.image} alt={product.imageAlt} className="bg-[#e8e0d5] p-2 transition duration-500 group-hover:scale-[1.02]" overlay={false} fit="contain" />
+        <EditorialImage src={product.image} alt={product.imageAlt} className="bg-[#211812] p-2 transition duration-500 group-hover:scale-[1.02]" overlay={false} fit="contain" />
       </div>
       <div className="px-2 pb-4 pt-6 text-center">
         <p className="text-[10px] uppercase tracking-[.36em] text-[#b48b57]">No. {product.no}</p>
@@ -217,7 +217,7 @@ export default function App() {
       <section className="border-y border-[#34271f] bg-[#18120f]">
         <div className="mx-auto grid max-w-[1500px] lg:grid-cols-[1.05fr_.95fr]">
           <div className="min-h-[560px] overflow-hidden">
-            <EditorialImage src="/catalog-pages/page-10.jpg" alt="NODÉ craft visual" className="h-full" />
+            <EditorialImage src="/catalog-pages/page-10.webp" alt="NODÉ craft visual" className="h-full" />
           </div>
           <div className="flex items-center px-8 py-20 lg:px-20">
             <div className="max-w-xl">
