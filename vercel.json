@@ -1,8 +1,35 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "images": {
+    "sizes": [480, 800],
+    "qualities": [72],
+    "formats": ["image/webp"],
+    "minimumCacheTTL": 2678400,
+    "remotePatterns": [
+      {
+        "protocol": "https",
+        "hostname": "oliviers57.sg-host.com",
+        "port": "",
+        "pathname": "/wp-content/uploads/**"
+      }
+    ]
+  },
   "rewrites": [
     {
       "source": "/api/products",
       "destination": "https://oliviers57.sg-host.com/wp-json/wc/store/v1/products?per_page=100&orderby=date&order=asc"
+    },
+    {
+      "source": "/(shop|collections|about|contact|privacy)",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/es",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/es/:path*",
+      "destination": "/index.html"
     },
     {
       "source": "/colliers/:path*",
