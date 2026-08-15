@@ -44,6 +44,15 @@ export default function OliviaChat({ locale = "en" }) {
   const endRef = useRef(null);
 
   useEffect(() => {
+    if (document.querySelector('script[data-olivia-floating-theme]')) return;
+    const script = document.createElement("script");
+    script.src = "https://olivia-ai.o7digital.com/olivia-floating-theme.js";
+    script.defer = true;
+    script.dataset.oliviaFloatingTheme = "true";
+    document.head.appendChild(script);
+  }, []);
+
+  useEffect(() => {
     let visitorId = localStorage.getItem("olivia_nodejewelry_visitor");
     if (!visitorId) {
       visitorId = `nodejewelry-${Date.now()}-${Math.random().toString(16).slice(2)}`;
@@ -119,7 +128,7 @@ export default function OliviaChat({ locale = "en" }) {
 
   return <div className="node-olivia" data-client-code={CLIENT_CODE}>
     {open && <section className="node-olivia-panel" aria-label="Olivia AI">
-      <header><div><strong>Olivia AI</strong><span>{t.subtitle}</span></div><button type="button" onClick={() => setOpen(false)} aria-label="Close">×</button></header>
+      <header><div><strong>Olivia AI</strong><span className="node-olivia-status">{t.subtitle}</span></div><button type="button" onClick={() => setOpen(false)} aria-label="Close">×</button></header>
       <div className="node-olivia-messages">
         {messages.map((message, index) => <div key={`${message.role}-${index}`} className={`node-olivia-message ${message.role}`}>{message.content}</div>)}
         {loading && <div className="node-olivia-message assistant">…</div>}<div ref={endRef} />
