@@ -37,8 +37,6 @@ export default function OliviaChat({ locale = "en" }) {
   const [messages, setMessages] = useState([{ role: "assistant", content: t.intro }]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
-  const [leadSent, setLeadSent] = useState(false);
-  const [lead, setLead] = useState({ firstName: "", lastName: "", email: "", phone: "", need: "" });
   const visitorRef = useRef("");
   const conversationRef = useRef(null);
   const endRef = useRef(null);
@@ -64,19 +62,18 @@ export default function OliviaChat({ locale = "en" }) {
   useEffect(() => endRef.current?.scrollIntoView({ behavior: "smooth" }), [messages, open]);
 
   function context() {
-    return { pageUrl: window.location.href, pageTitle: document.title, language, lead, siteCode: CLIENT_CODE, source: "website-chat" };
+    return { pageUrl: window.location.href, pageTitle: document.title, language, siteCode: CLIENT_CODE, source: "website-chat" };
   }
 
   async function saveVisitorMessage(content, metadata = {}) {
-    const visitorName = `${lead.firstName} ${lead.lastName}`.trim() || "NODÉ visitor";
+    const visitorName = "NODÉ visitor";
     const response = await fetch(`${API_BASE}/api/widget/conversations`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         clientCode: CLIENT_CODE, visitorId: visitorRef.current, visitorName,
-        email: lead.email || undefined, phone: lead.phone || undefined,
         source: "website-chat", language, content,
-        metadata: { ...context(), name: visitorName, necesidad: lead.need, need: lead.need, ...metadata },
+        metadata: { ...context(), name: visitorName, ...metadata },
       }),
     });
     if (!response.ok) throw new Error("conversation_failed");
@@ -91,19 +88,6 @@ export default function OliviaChat({ locale = "en" }) {
     }).catch(() => undefined);
   }
 
-  async function sendLead(event) {
-    event.preventDefault();
-    if (!lead.firstName || !lead.email || !lead.phone || !lead.need || loading) return;
-    setLoading(true);
-    try {
-      const summary = `${lead.firstName} ${lead.lastName} · ${lead.email} · ${lead.phone} · ${t.need}: ${lead.need}`;
-      await saveVisitorMessage(summary, { type: "lead", leadStatus: "captured" });
-      setLeadSent(true);
-      setMessages((current) => [...current, { role: "user", content: summary }, { role: "assistant", content: t.detailsSent }]);
-    } catch { setMessages((current) => [...current, { role: "assistant", content: t.error }]); }
-    finally { setLoading(false); }
-  }
-
   async function sendMessage(event) {
     event.preventDefault();
     const text = input.trim();
@@ -112,7 +96,7 @@ export default function OliviaChat({ locale = "en" }) {
     setMessages((current) => [...current, { role: "user", content: text }]);
     setLoading(true);
     try {
-      await saveVisitorMessage(text, { type: "question", leadCaptured: leadSent });
+      await saveVisitorMessage(text, { type: "question", leadCaptured: false });
       const response = await fetch(`${API_BASE}/api/olivia/chat`, {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ clientCode: CLIENT_CODE, message: text, language, conversationId: conversationRef.current, metadata: context() }),
@@ -133,16 +117,6 @@ export default function OliviaChat({ locale = "en" }) {
         {messages.map((message, index) => <div key={`${message.role}-${index}`} className={`node-olivia-message ${message.role}`}>{message.content}</div>)}
         {loading && <div className="node-olivia-message assistant">…</div>}<div ref={endRef} />
       </div>
-      {!leadSent && <form className="node-olivia-lead" onSubmit={sendLead}>
-        <p>{t.details}</p><div className="node-olivia-grid">
-          <input required placeholder={t.firstName} value={lead.firstName} onChange={(e) => setLead({ ...lead, firstName: e.target.value })} />
-          <input placeholder={t.lastName} value={lead.lastName} onChange={(e) => setLead({ ...lead, lastName: e.target.value })} />
-          <input required type="email" placeholder={t.email} value={lead.email} onChange={(e) => setLead({ ...lead, email: e.target.value })} />
-          <input required placeholder={t.phone} value={lead.phone} onChange={(e) => setLead({ ...lead, phone: e.target.value })} />
-          <textarea required rows="3" placeholder={t.need} value={lead.need} onChange={(e) => setLead({ ...lead, need: e.target.value })} />
-        </div><label><input required type="checkbox" /> <span>{t.consent} <a href={locale === "es" ? "/es/privacy" : "/privacy"}>{t.privacy}</a></span></label>
-        <button type="submit" disabled={loading}>{t.sendDetails}</button>
-      </form>}
       <form className="node-olivia-compose" onSubmit={sendMessage}><input value={input} onChange={(e) => setInput(e.target.value)} placeholder={t.placeholder} /><button disabled={loading || !input.trim()}>›</button></form>
     </section>}
     <button className="node-olivia-bubble" type="button" onClick={() => setOpen((value) => !value)}><span>O</span><strong>Olivia</strong><em>{t.bubble}</em></button>
